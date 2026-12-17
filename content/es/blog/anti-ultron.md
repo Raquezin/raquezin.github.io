@@ -9,7 +9,7 @@ Imagina que un agente de atención al cliente consulta una ficha y envía un cor
 
 ¿Y si el agente hubiera resuelto 50 tareas rutinarias entre la consulta y el envío? **¿Hasta dónde tendrías que remontarte para decidir si le dejas enviar el correo?**
 
-En HackSpain 2026, HappyRobot nos retó a mejorar la coordinación durante una crisis. Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez Martínez y yo elegimos un escenario en el que un agente de IA empieza a hacer un mal uso de las herramientas que le hemos dado. Llamamos [**Anti-Ultron**]({{< relref "projects/hackspain26" >}}) a nuestro prototipo. Tenía que detectar la relación entre esas dos acciones y decidir cuándo llamar a alguien por teléfono.
+En HackSpain 2026, HappyRobot nos retó a mejorar la coordinación durante una crisis. Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez y yo elegimos un escenario en el que un agente de IA empieza a hacer un mal uso de las herramientas que le hemos dado. Llamamos [**Anti-Ultron**]({{< relref "projects/hackspain26" >}}) a nuestro prototipo. Tenía que detectar la relación entre esas dos acciones y decidir cuándo llamar a alguien por teléfono.
 
 ## ¿Qué merece la pena recordar?
 

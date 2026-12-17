@@ -5,7 +5,7 @@ blurb: "Anti-Ultron connects an AI agent’s actions across time and calls the p
 date: 2026-09-20
 ---
 
-Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez Martínez and I built **Anti-Ultron** for the HappyRobot challenge at [HackSpain 2026](https://hackspain.com/), held at UPM’s School of Telecommunications Engineering in Madrid from September 18 to 20.
+Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez and I built **Anti-Ultron** for the HappyRobot challenge at [HackSpain 2026](https://hackspain.com/), held at UPM’s School of Telecommunications Engineering in Madrid from September 18 to 20.
 
 ## What does the person on call see?
 
