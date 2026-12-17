@@ -8,6 +8,8 @@ date: 2025-04-10
 
 I wanted to know how my race times had changed over several seasons. As a competitive kayaker in Spain, that meant finding each regatta’s results, opening a PDF and searching for my name. I built [PalistApp](https://www.palistapp.com) so paddlers and coaches could look up a whole racing history in one place.
 
+{{< screenshot src="palistapp.jpg" alt="PalistApp home screen with links to paddlers, regattas and credits." caption="Start with a paddler to follow a career or a regatta to compare race results." >}}
+
 ## When two names belong to one paddler
 
 A misspelled surname can split one paddler’s results across two profiles. A duplicate ID can do the opposite and put two people’s times on the same record. Either way, a comparison across seasons becomes misleading.

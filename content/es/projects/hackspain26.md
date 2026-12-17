@@ -21,6 +21,8 @@ Jev evalúa la secuencia de acciones. Si el riesgo alcanza el nivel crítico, el
 
 Comparamos cuatro modelos con ocho secuencias. Jev acertó tanto el intervalo de gravedad como la decisión de escalar el incidente en **los ocho casos**. Tardó **1,85 segundos de media por llamada**. En el [artículo técnico]({{< relref "blog/anti-ultron" >}}) explico los dos errores que cometió otro modelo y qué consecuencias tendría cada uno para la persona de guardia.
 
+{{< figure src="/blog/anti-ultron/verdicts.png" link="/blog/anti-ultron/verdicts.png" width="1440" height="655" loading="lazy" alt="Niveles de gravedad de cuatro modelos en ocho escenarios, con los intervalos esperados en gris." caption="Jev situó las ocho secuencias dentro del intervalo previsto, incluida la fuga de datos más difícil de detectar." >}}
+
 Usamos Python y FastAPI para el sistema de supervisión, Neo4j para el grafo de eventos y React con Vite para el panel.
 
 [Ver el código en GitHub](https://github.com/carlosedm10/agi-jev-containment)

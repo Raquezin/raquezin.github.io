@@ -12,6 +12,8 @@ Sight uses a phone camera and spoken warnings to help blind and low-vision pedes
 
 **Links:** [Devpost](https://devpost.com/software/sight-v3qzmw) · [GitHub](https://github.com/raquezin/durhack26)
 
+{{< screenshot src="sight.png" alt="A classroom camera view beside a depth map and a diagram of the path around a chair." caption="Sight spots a chair ahead and tells the walker to stop and turn left." >}}
+
 ## What happens when the path changes?
 
 Inés Dávila, Marc Altabella and I built Sight in 24 hours at DurHack 2026 at Durham University. A phone strapped to the user’s chest films the path ahead. The user hears directions through headphones.

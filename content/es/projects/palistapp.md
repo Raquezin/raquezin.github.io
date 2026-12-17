@@ -8,6 +8,8 @@ date: 2025-04-10
 
 Quería saber cómo habían evolucionado mis tiempos a lo largo de varias temporadas. Para averiguarlo tenía que localizar los resultados de cada regata, abrir un PDF y buscar mi nombre. Creé [PalistApp](https://www.palistapp.com) para que palistas y entrenadores pudiéramos consultar todo ese historial en un solo sitio.
 
+{{< screenshot src="palistapp.jpg" alt="Pantalla de inicio de PalistApp con accesos a Palistas, Regatas y Créditos." caption="Busca a un palista para consultar su trayectoria o elige una regata para comparar resultados." >}}
+
 ## Un mismo palista, dos fichas
 
 Basta una errata en un apellido para que los resultados de un palista acaben repartidos entre dos fichas. Con un identificador duplicado puede pasar lo contrario y que se mezclen los tiempos de dos personas. En ambos casos, la comparación entre temporadas deja de ser fiable.

@@ -21,6 +21,8 @@ Jev assesses the sequence of actions. At the critical level, our monitor can iso
 
 We compared four models on eight sequences. Jev matched the expected severity range and escalation decision in **all eight cases**, with a mean response time of **1.85 seconds per call**. The [technical write-up]({{< relref "blog/anti-ultron" >}}) walks through the two mistakes another model made and why they matter to the person on call.
 
+{{< figure src="/blog/anti-ultron/verdicts.png" link="/blog/anti-ultron/verdicts.png" width="1440" height="655" loading="lazy" alt="Severity scores from four models across eight scenarios, with expected ranges shaded grey." caption="Jev rated every sequence within the expected range, including the subtle data leak." >}}
+
 We used Python and FastAPI for the monitor, Neo4j for the event graph and React with Vite for the dashboard.
 
 [View the source code on GitHub](https://github.com/carlosedm10/agi-jev-containment)

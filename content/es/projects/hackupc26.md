@@ -12,6 +12,8 @@ Blue Lobster simula el desgaste de una impresora 3D HP Metal Jet S100. El operad
 
 **Enlaces:** [Devpost](https://devpost.com/software/blue-lobster) · [GitHub](https://github.com/Raquezin/HackUPC26)
 
+{{< screenshot src="blue-lobster.png" alt="Modelo 3D de la HP Metal Jet S100 con una línea de tiempo debajo y un panel de alertas a la derecha." caption="La línea de tiempo permite retroceder en la simulación para revisar el estado de la impresora antes de una avería." >}}
+
 ## ¿Cuándo conviene cambiar una pieza?
 
 Inés Dávila, Marc Altabella, Pablo Cobos y yo desarrollamos Blue Lobster en 36 horas durante HackUPC en Barcelona. Queríamos estudiar una decisión de mantenimiento. Si cambias una pieza demasiado pronto, desaprovechas parte de su vida útil. Si esperas demasiado, te arriesgas a que se averíe la impresora.
