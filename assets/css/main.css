@@ -435,11 +435,18 @@ li {
 }
 
 .blog-post-date {
+  flex-shrink: 0;
   font-size: 1.3rem;
   color: var(--color-muted);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-style: italic;
+}
+
+.project-summary {
+  margin-top: calc(var(--spacing) * 0.2);
+  color: var(--color-muted);
+  font-size: 1.5rem;
 }
 
 .blog-posts li a {

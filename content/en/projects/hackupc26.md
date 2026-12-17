@@ -1,6 +1,7 @@
 ---
 title: "Blue Lobster (HackUPC 2026)"
 description: "Blue Lobster, built at HackUPC 2026: a digital twin and predictive maintenance co-pilot for the HP Metal Jet S100 3D printer."
+blurb: "A digital twin of an HP Metal Jet S100 printer lets operators replay the readings leading up to a simulated failure. **Built in 36 hours.**"
 date: 2026-04-26
 tags: ["vibecode"]
 ---

@@ -6,10 +6,15 @@
     {{ range .Pages }}
     <li>
       <span class="blog-post-date">{{ partial "page_date.html" . }}</span>
-      <span class="title-and-badge">
-        {{ partial "link.html" (dict "href" (or .Params.link .RelPermalink) "text" (cond (isset .Params "link") (printf "%s ↪" .Title) .Title)) }}
-        {{ partial "vibecode_badge.html" . }}
-      </span>
+      <div>
+        <span class="title-and-badge">
+          {{ partial "link.html" (dict "href" (or .Params.link .RelPermalink) "text" (cond (isset .Params "link") (printf "%s ↪" .Title) .Title)) }}
+          {{ partial "vibecode_badge.html" . }}
+        </span>
+        {{ with .Params.blurb }}
+        <div class="project-summary">{{ . | markdownify }}</div>
+        {{ end }}
+      </div>
     </li>
     {{ else }}
     <li>{{ i18n "no_posts" }}</li>

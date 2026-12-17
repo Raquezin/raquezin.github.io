@@ -1,6 +1,8 @@
 ---
 title: "PalistApp"
 description: "PalistApp, the national platform for Spanish canoeing results: Go API, PostgreSQL and React/TypeScript, ~100k requests in its first 4 days."
+weight: 1
+blurb: "Paddlers can compare race results across seasons in Spain. The site handled **over 100,000 requests in its first four days**."
 date: 2025-04-10
 ---
 

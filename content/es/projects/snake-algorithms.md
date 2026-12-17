@@ -1,6 +1,7 @@
 ---
 title: "Snake Algorithms"
 description: "Snake en C con SDL3, jugable a mano o por una IA que busca la manzana con BFS y, si no es seguro, sigue el camino más largo hasta su propia cola."
+blurb: "Juega a Snake o mira cómo el algoritmo busca una vía de escape antes de comer cada manzana. **Programado en C con SDL3.**"
 date: 2026-01-20
 ---
 

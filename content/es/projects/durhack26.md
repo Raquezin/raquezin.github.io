@@ -1,6 +1,7 @@
 ---
 title: "Sight (DurHack 2026)"
 description: "Sight usa la cámara de un móvil, la GPU de un portátil e indicaciones de voz para ayudar a personas ciegas o con baja visión a esquivar obstáculos."
+blurb: "El móvil capta el camino y el sistema avisa por voz de los obstáculos a personas ciegas o con baja visión. **Primer puesto en el reto de Accenture.**"
 date: 2026-11-15
 tags: ["vibecode"]
 ---
