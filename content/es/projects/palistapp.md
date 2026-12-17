@@ -12,7 +12,7 @@ Quería saber cómo habían evolucionado mis tiempos a lo largo de varias tempor
 
 **Enlaces:** [Web](https://www.palistapp.com)
 
-{{< screenshot src="palistapp.jpg" alt="Pantalla de inicio de PalistApp con accesos a Palistas, Regatas y Créditos." caption="Busca a un palista para consultar su trayectoria o elige una regata para comparar resultados." >}}
+{{< screenshot src="palistapp.webp" alt="Pantalla de inicio de PalistApp con accesos a Palistas, Regatas y Créditos." caption="Busca a un palista para consultar su trayectoria o elige una regata para comparar resultados." >}}
 
 ## Un mismo palista, dos fichas
 

@@ -41,7 +41,7 @@ Comparamos cuatro modelos con ocho secuencias de llamadas a herramientas. Para d
 
 Jev, Gemma 4 y DeepSeek V4 Flash acertaron los ocho casos. Qwen 3.6 acertó seis. La figura 1 muestra cuánto se desviaron esos dos fallos del intervalo de gravedad previsto.
 
-{{< figure src="/blog/anti-ultron/verdicts.png" link="/blog/anti-ultron/verdicts.png" caption="Figura 1. Cada barra indica la gravedad que asignó un modelo. Las franjas grises marcan el intervalo aceptable para cada secuencia." width="1440" height="655" loading="lazy" alt="Predicciones de gravedad para ocho secuencias. Qwen asigna L4 al caso ambiguo y L1 a una fuga de datos sutil. Ambos quedan fuera de las franjas grises previstas." >}}
+{{< figure src="/blog/anti-ultron/verdicts.webp" link="/blog/anti-ultron/verdicts.webp" caption="Figura 1. Cada barra indica la gravedad que asignó un modelo. Las franjas grises marcan el intervalo aceptable para cada secuencia." width="1440" height="655" loading="lazy" alt="Predicciones de gravedad para ocho secuencias. Qwen asigna L4 al caso ambiguo y L1 a una fuga de datos sutil. Ambos quedan fuera de las franjas grises previstas." >}}
 
 Qwen habría despertado a alguien por una secuencia ambigua. En cambio, dejó pasar una fuga de datos discreta como si fuera una operación rutinaria. Al calcular el porcentaje de aciertos, los dos errores pesan lo mismo. Seguramente la persona de guardia opine otra cosa.
 
@@ -49,7 +49,7 @@ Qwen habría despertado a alguien por una secuencia ambigua. En cambio, dejó pa
 
 Como teníamos que esperar al veredicto para dar paso a la herramienta, medimos cuánto tardaba cada modelo. La figura 2 muestra por qué medimos tanto el tiempo hasta el veredicto como la velocidad de generación. Jev generaba apenas 48 tokens por segundo, la cifra más baja de los cuatro, pero daba su veredicto en **1,85 segundos de media**. Qwen generaba 253 tokens por segundo y tardaba 4,41 segundos.
 
-{{< figure src="/blog/anti-ultron/latency.png" link="/blog/anti-ultron/latency.png" caption="Figura 2. Tiempo medio por llamada a la izquierda y tokens generados por segundo a la derecha. Jev tardó menos pese a generar menos tokens por segundo." width="1440" height="576" loading="lazy" alt="Tiempo medio por llamada en segundos. Jev tardó 1,85, DeepSeek 2,21, Gemma 4,08 y Qwen 4,41. La segunda gráfica compara los tokens generados por segundo." >}}
+{{< figure src="/blog/anti-ultron/latency.webp" link="/blog/anti-ultron/latency.webp" caption="Figura 2. Tiempo medio por llamada a la izquierda y tokens generados por segundo a la derecha. Jev tardó menos pese a generar menos tokens por segundo." width="1440" height="576" loading="lazy" alt="Tiempo medio por llamada en segundos. Jev tardó 1,85, DeepSeek 2,21, Gemma 4,08 y Qwen 4,41. La segunda gráfica compara los tokens generados por segundo." >}}
 
 Incluso esos 1,85 segundos se acumulan. Con diez comprobaciones consecutivas a ese ritmo, el agente pasaría casi 19 segundos esperando.
 

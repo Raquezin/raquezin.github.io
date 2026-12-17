@@ -11,7 +11,7 @@ Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez y yo creamos *
 
 **Enlaces:** [GitHub](https://github.com/carlosedm10/agi-jev-containment)
 
-{{< screenshot src="anti-ultron.png" alt="Panel de AngryRobot con el grafo de actividad del agente a la izquierda y cuatro medidas de protección completadas sobre el registro de los contenedores a la derecha." caption="En este simulacro, el panel muestra el apagado del entorno aislado de Atlas y la llamada a la persona de guardia." >}}
+{{< screenshot src="anti-ultron.webp" alt="Panel de AngryRobot con el grafo de actividad del agente a la izquierda y cuatro medidas de protección completadas sobre el registro de los contenedores a la derecha." caption="En este simulacro, el panel muestra el apagado del entorno aislado de Atlas y la llamada a la persona de guardia." >}}
 
 ## ¿Qué ve la persona de guardia?
 
