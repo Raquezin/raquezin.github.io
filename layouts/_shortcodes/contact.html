@@ -2,5 +2,5 @@
   {{ range site.Params.social }}
     {{ partial "link.html" (dict "href" .href "text" .label) }} ·
   {{ end }}
-  <a href="{{ printf "cv-%s.pdf" site.Language.Lang | relURL }}">CV (PDF)</a>
+  {{ partial "cv_link.html" "CV (PDF)" }}
 </p>

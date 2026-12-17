@@ -1,6 +1,7 @@
 {{ range site.Menus.main }}
   <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ else if $.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ T .Identifier }}</a>
 {{ end }}
+{{ partial "cv_link.html" "CV" }}
 {{ range hugo.Sites }}
   {{ if ne .Language.Lang $.Lang }}
     {{ $target := .Home }}
