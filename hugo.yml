@@ -27,7 +27,7 @@ menus:
       weight: 40
 
 params:
-  images: ["og.png"]
+  images: ["og.webp"]
   social:
     - label: "GitHub"
       icon: github

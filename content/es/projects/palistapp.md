@@ -6,7 +6,13 @@ blurb: "Permite comparar resultados de regatas españolas entre temporadas. La w
 date: 2025-04-10
 ---
 
-Quería saber cómo habían evolucionado mis tiempos a lo largo de varias temporadas. Para averiguarlo tenía que localizar los resultados de cada regata, abrir un PDF y buscar mi nombre. Creé [PalistApp](https://www.palistapp.com) para que palistas y entrenadores pudiéramos consultar todo ese historial en un solo sitio.
+Quería saber cómo habían evolucionado mis tiempos a lo largo de varias temporadas. Para averiguarlo tenía que localizar los resultados de cada regata, abrir un PDF y buscar mi nombre. Creé PalistApp para que palistas y entrenadores pudiéramos consultar todo ese historial en un solo sitio.
+
+---
+
+**Enlaces:** [Web](https://www.palistapp.com)
+
+{{< screenshot src="palistapp.webp" alt="Pantalla de inicio de PalistApp con accesos a Palistas, Regatas y Créditos." caption="Busca a un palista para consultar su trayectoria o elige una regata para comparar resultados." >}}
 
 ## Un mismo palista, dos fichas
 
@@ -25,5 +31,3 @@ En una regata quiero consultar los resultados desde el móvil. En casa quizá qu
 ## Los primeros cuatro días
 
 PalistApp procesó **más de 100.000 solicitudes** en sus primeros cuatro días con ese plan gratuito. La han utilizado palistas, entrenadores y la federación española de piragüismo para consultar resultados.
-
-[Explorar PalistApp →](https://www.palistapp.com)
