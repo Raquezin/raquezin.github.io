@@ -1,27 +1,30 @@
 ---
 title: "Blue Lobster (HackUPC 2026)"
 description: "Blue Lobster, built at HackUPC 2026: a digital twin and predictive maintenance co-pilot for the HP Metal Jet S100 3D printer."
+blurb: "A digital twin of an HP Metal Jet S100 printer lets operators replay the readings leading up to a simulated failure. **Built in 36 hours.**"
 date: 2026-04-26
 tags: ["vibecode"]
 ---
 
-A predictive maintenance and Digital Co-Pilot system for the HP Metal Jet S100 3D printer.
+Blue Lobster simulates wear in an HP Metal Jet S100 3D printer. Operators can rewind a simulated failure and inspect the readings that led up to it.
 
 ---
 
 **Links:** [Devpost](https://devpost.com/software/blue-lobster) · [GitHub](https://github.com/Raquezin/HackUPC26)
 
-## Overview
+## When should you service a printer?
 
-Inés Dávila, Marc Altabella, Pablo Cobos and I built Blue Lobster in 36 hours at HackUPC in Barcelona. The digital twin simulates how the components of the HP Metal Jet S100 3D printer wear down. From the dashboard, an operator can review the readings leading up to a failure and ask the copilot what happened.
+Inés Dávila, Marc Altabella, Pablo Cobos and I built Blue Lobster in 36 hours at HackUPC in Barcelona. We wanted to explore a maintenance decision. Replace a part early and you lose some of its useful life. Wait too long and you risk a breakdown.
 
-## System Architecture
+## Testing maintenance decisions
 
-The project is structured into three integrated layers to handle complex machine telemetry and maintenance reasoning:
+We built a digital twin in PyTorch to simulate how components wear down. That gave us a way to try different maintenance decisions without damaging a physical printer. A Deep Q-Network learned when to intervene by weighing maintenance costs against the risk of failure.
 
-- **Physics and Machine Learning:** Instead of relying on a physical machine, we built a digital twin using PyTorch that simulates the degradation of critical components. A Deep Q-Network (DQN) agent learns maintenance strategies by balancing intervention costs against failure risks.
-- **Digital Co-Pilot Backend:** A FastAPI application bridges the database and the AI. It uses Google Gemini as a diagnostic agent, strictly grounded to explicit database ticks. Time-series telemetry is compressed using `pytoony` to optimize token usage.
-- **Interactive 3D Frontend:** A Next.js App Router and Tailwind CSS dashboard provides the operator interface. It features a 3D digital twin built with React Three Fiber, allowing users to scrub through time, inspect hardware failures, and interact with the floating AI co-pilot.
+## Replaying a failure
+
+An operator can move back through the simulation on a 3D dashboard built with React Three Fiber. Pick a point in time and you can inspect the printer’s state or ask the copilot what changed before the failure.
+
+The FastAPI backend retrieves readings from SQLite for the selected simulation steps. We used `pytoony` to compress the time series before sending it to Gemini. That kept the prompt small while tying the explanation to the readings on screen.
 
 ## Tech Stack
 

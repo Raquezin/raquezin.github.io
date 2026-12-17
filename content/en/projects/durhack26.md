@@ -1,25 +1,32 @@
 ---
 title: "Sight (DurHack 2026)"
 description: "Sight uses a phone camera, a laptop GPU and spoken directions to help blind and visually impaired people navigate around obstacles."
+blurb: "Sight uses video from a phone to warn blind and low-vision pedestrians about obstacles by voice. **1st in the Accenture Track.**"
 date: 2026-11-15
 tags: ["vibecode"]
 ---
 
-A navigation prototype that uses a phone camera and spoken directions to help blind and visually impaired people walk around obstacles.
+Sight uses a phone camera and spoken warnings to help blind and low-vision pedestrians navigate around obstacles.
 
 ---
 
 **Links:** [Devpost](https://devpost.com/software/sight-v3qzmw) · [GitHub](https://github.com/raquezin/durhack26)
 
-## Overview
+## What happens when the path changes?
 
-Inés Dávila, Marc Altabella and I built Sight in 24 hours at DurHack 2026 at Durham University. The user wears a phone on their chest to film the path ahead and hears warnings and directions through headphones.
+Inés Dávila, Marc Altabella and I built Sight in 24 hours at DurHack 2026 at Durham University. A phone strapped to the user’s chest films the path ahead. The user hears directions through headphones.
 
-## System Architecture
+Our prototype had to handle a timing problem. Imagine hearing “keep going” just as someone steps in front of you. Which message should play, and what should happen to the old directions?
 
-- **Local perception.** A laptop GPU estimates distances in each frame. Object detection and segmentation models label the camera view.
-- **Hazard alerts.** When an obstacle blocks the walking path, Sight plays a cached warning. In our benchmark, the median time from frame arrival at the laptop to sending the alert to the audio output was **16 ms**.
-- **Spoken guidance.** When the scene changes, Gemini uses the image and depth estimates to suggest a direction, which ElevenLabs reads aloud. Urgent warnings interrupt directions, and Sight drops instructions if the user has already moved past the scene.
+## When a warning takes priority
+
+**Obstacle warnings** run locally. A laptop GPU estimates distances from each frame and identifies objects in the path. If something blocks the way, Sight interrupts the current directions and plays a prerecorded warning.
+
+**Route guidance** takes longer. When the scene changes, Gemini uses the image and depth estimates to suggest where to go. ElevenLabs turns the suggestion into speech. If the user has already moved past that scene, Sight discards the instruction.
+
+## What we timed
+
+We started the clock when a frame reached the laptop and stopped it when Sight sent the warning to the audio output. The median was **16 ms**. Camera capture, transmission to the laptop and playback through the headphones fall outside that measurement.
 
 ## Results
 

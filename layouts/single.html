@@ -6,4 +6,12 @@
 <div class="content">
   {{ .Content }}
 </div>
+{{ if eq .Section "projects" }}
+<div class="project-links">
+  <a href="{{ .CurrentSection.RelPermalink }}">← {{ T "all_projects" }}</a>
+  {{ with .PrevInSection }}
+  <a href="{{ .RelPermalink }}">{{ T "next_project" }} {{ .LinkTitle }} →</a>
+  {{ end }}
+</div>
+{{ end }}
 {{ end }}
