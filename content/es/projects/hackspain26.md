@@ -11,6 +11,8 @@ Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez y yo creamos *
 
 **Enlaces:** [GitHub](https://github.com/carlosedm10/agi-jev-containment)
 
+{{< screenshot src="anti-ultron.png" alt="Panel de AngryRobot con el grafo de actividad del agente a la izquierda y cuatro medidas de protección completadas sobre el registro de los contenedores a la derecha." caption="En este simulacro, el panel muestra el apagado del entorno aislado de Atlas y la llamada a la persona de guardia." >}}
+
 ## ¿Qué ve la persona de guardia?
 
 Imagina que te llaman porque un agente de IA ha enviado un correo. Lo primero que querrías saber es qué ha enviado y de dónde ha sacado esa información. Una línea en el registro que diga «correo enviado» te sirve de poco.
@@ -24,7 +26,5 @@ Jev evalúa la secuencia de acciones. Si el riesgo alcanza el nivel crítico, el
 ## Cómo lo probamos
 
 Comparamos cuatro modelos con ocho secuencias. Jev acertó tanto el intervalo de gravedad como la decisión de escalar el incidente en **los ocho casos**. Tardó **1,85 segundos de media por llamada**. En el [artículo técnico]({{< relref "blog/anti-ultron" >}}) explico los dos errores que cometió otro modelo y qué consecuencias tendría cada uno para la persona de guardia.
-
-{{< figure src="/blog/anti-ultron/verdicts.png" link="/blog/anti-ultron/verdicts.png" width="1440" height="655" loading="lazy" alt="Niveles de gravedad de cuatro modelos en ocho escenarios, con los intervalos esperados en gris." caption="Jev situó las ocho secuencias dentro del intervalo previsto, incluida la fuga de datos más difícil de detectar." >}}
 
 Usamos Python y FastAPI para el sistema de supervisión, Neo4j para el grafo de eventos y React con Vite para el panel.

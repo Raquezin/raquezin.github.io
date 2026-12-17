@@ -11,6 +11,8 @@ Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez and I built **
 
 **Links:** [GitHub](https://github.com/carlosedm10/agi-jev-containment)
 
+{{< screenshot src="anti-ultron.png" alt="AngryRobot dashboard with an agent activity graph on the left and four completed protective actions above the container logs on the right." caption="In this simulated incident, the dashboard shows the Atlas sandbox shutting down and the call to the on-duty responder." >}}
+
 ## What does the person on call see?
 
 Imagine getting a call because an AI agent sent an email. The first thing you’d want to know is what it sent and where that information came from. A log entry that says “email sent” won’t get you very far.
@@ -24,7 +26,5 @@ Jev assesses the sequence of actions. At the critical level, our monitor can iso
 ## How we tested it
 
 We compared four models on eight sequences. Jev matched the expected severity range and escalation decision in **all eight cases**, with a mean response time of **1.85 seconds per call**. The [technical write-up]({{< relref "blog/anti-ultron" >}}) walks through the two mistakes another model made and why they matter to the person on call.
-
-{{< figure src="/blog/anti-ultron/verdicts.png" link="/blog/anti-ultron/verdicts.png" width="1440" height="655" loading="lazy" alt="Severity scores from four models across eight scenarios, with expected ranges shaded grey." caption="Jev rated every sequence within the expected range, including the subtle data leak." >}}
 
 We used Python and FastAPI for the monitor, Neo4j for the event graph and React with Vite for the dashboard.
