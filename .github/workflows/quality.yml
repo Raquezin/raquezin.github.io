@@ -1,0 +1,43 @@
+name: Portfolio quality
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: latest
+          extended: true
+      - name: Build production site
+        run: hugo --minify --panicOnWarning
+      - name: Check links, anchors and images
+        run: python3 scripts/check_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit performance and accessibility
+        run: npx --yes --package=@lhci/cli@0.15.1 lhci autorun
+      - name: Save Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/
+          if-no-files-found: ignore
+          retention-days: 7
