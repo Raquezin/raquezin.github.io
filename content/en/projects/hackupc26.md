@@ -12,6 +12,8 @@ Blue Lobster simulates wear in an HP Metal Jet S100 3D printer. Operators can re
 
 **Links:** [Devpost](https://devpost.com/software/blue-lobster) · [GitHub](https://github.com/Raquezin/HackUPC26)
 
+{{< screenshot src="blue-lobster.png" alt="A 3D model of the HP Metal Jet S100 with a timeline below and an alerts panel on the right." caption="The timeline lets operators rewind the simulation to inspect the printer before a failure." >}}
+
 ## When should you service a printer?
 
 Inés Dávila, Marc Altabella, Pablo Cobos and I built Blue Lobster in 36 hours at HackUPC in Barcelona. We wanted to explore a maintenance decision. Replace a part early and you lose some of its useful life. Wait too long and you risk a breakdown.

@@ -18,6 +18,8 @@ Two outlets might agree that an event happened but give different estimates of h
 
 At HackEurope in Dublin, we built FactNews to compare individual claims and show readers the passages behind them. Agreement tells you how widely a claim appears in the coverage. It can’t establish whether the claim is true.
 
+{{< screenshot src="factnews.png" alt="Prototype news feed with article summaries, source counts and a Fact-check link on each card." caption="In this early build, readers could start a fact-check directly from a story card." >}}
+
 ## Finding the relevant passages
 
 FactNews collects articles through RSS feeds from outlets including BBC, Reuters and CNN. It splits each article into passages and uses NumPy to find passages with similar meanings, even when the wording differs.
