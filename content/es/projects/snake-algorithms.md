@@ -1,34 +1,33 @@
 ---
 title: "Snake Algorithms"
-description: "Snake en C con SDL3, jugable a mano o por una IA que busca la manzana con BFS y, si no es seguro, sigue el camino más largo hasta su propia cola."
+description: "Snake en C11 y SDL3 con un jugador automático que simula el siguiente bocado y comprueba si aún puede llegar hasta la cola."
 blurb: "Juega a Snake o mira cómo el algoritmo busca una vía de escape antes de comer cada manzana. **Programado en C con SDL3.**"
 date: 2026-01-20
 ---
 
-El clásico juego de la serpiente escrito en C, con una IA que juega por sí sola.
+Programé Snake en C11 para poder jugar con el teclado o ver cómo un algoritmo decide cuándo ir a por la manzana.
 
 ---
 
 **Enlaces:** [GitHub](https://github.com/Raquezin/Snake_algorithms)
 
-## Resumen
+## ¿Qué pasa después del siguiente bocado?
 
-Un Snake hecho desde cero en C11 con dos modos: en el **modo persona** manejas la serpiente con el teclado y en el **modo máquina** un algoritmo decide cada movimiento. Inspirado en [este vídeo](https://youtu.be/BCpKJrGHBJA).
+[Este vídeo](https://youtu.be/BCpKJrGHBJA) me animó a programar un algoritmo que jugara al Snake. Lo interesante era decidir qué hacer cuando el camino más corto hasta la manzana dejaba a la serpiente encerrada por su propio cuerpo.
 
-## Cómo Juega la IA
+## Simular el siguiente movimiento
 
-En cada paso, la IA decide su siguiente movimiento en tres fases:
+En cada turno, el algoritmo sigue tres pasos.
 
-1. **Camino más corto a la manzana:** Una búsqueda en anchura (BFS) encuentra la ruta más corta desde la cabeza hasta la manzana, descartando las rutas que dejarían una casilla aislada.
-2. **¿Puede seguir llegando a su cola?** La IA simula recorrer esa ruta y comerse la manzana, y después lanza otra BFS desde la nueva cabeza hasta la cola. Si la cola es alcanzable, la serpiente sigue teniendo una salida después de comer, así que va a por la manzana.
-3. **Si no, el camino más largo hasta la cola:** Si no hay ruta hasta la manzana, o la cola quedaría fuera de alcance después de comer, la serpiente persigue su propia cola. Busca una ruta hasta la cola con BFS y después va ensanchando cada paso con pequeños desvíos de hasta dos casillas extra hasta que no caben más, alargando la ruta todo lo que puede. La cola va dejando sitio libre a su paso, y los movimientos extra dan tiempo a que se abra una ruta segura hacia la manzana.
+1. **Buscar un camino.** Una búsqueda en anchura (BFS) calcula la ruta más corta hasta la manzana y descarta las que dejarían una casilla aislada.
+2. **Simular el bocado.** El algoritmo simula cómo la serpiente recorre la ruta y crece una casilla. Una segunda búsqueda comprueba si la cabeza aún puede llegar hasta la cola. Si puede, da el primer paso hacia la manzana.
+3. **Ganar tiempo.** Si no hay camino hasta la manzana o falla la comprobación anterior, el algoritmo busca una ruta hasta la cola. La alarga con desvíos de dos casillas donde haya espacio. Al avanzar, la cola libera casillas que pueden abrir un camino hacia la manzana en otro turno.
 
-## Implementación
+## Un juego, cuatro formas de jugar
 
-- **Núcleo compartido:** Las reglas del juego (`game.c`) y la IA (`ai.c`) están en un único sitio y todos los ejecutables las reutilizan.
-- **Cola circular:** Una misma cola circular guarda el cuerpo de la serpiente y la frontera del BFS.
-- **Cuatro interfaces:** Versiones gráficas (SDL3) y de terminal para ambos modos. Las dos versiones SDL comparten el mismo código de ventana y solo se diferencian en si la dirección la elige el teclado o la IA. Las interfaces se generaron con Claude Opus.
-- **Configurable:** El tamaño de la cuadrícula, el de la ventana y la velocidad de las versiones SDL se definen en `const.h`.
+Tanto en la terminal como en una ventana de SDL3 puedes jugar con el teclado o dejar que juegue el algoritmo. Las cuatro versiones comparten las reglas de `game.c` y el jugador automático de `ai.c`. Las dos versiones gráficas también comparten el código de la ventana. Usé Claude Opus para generar las interfaces.
+
+El cuerpo de la serpiente y las casillas pendientes de explorar en la BFS usan la misma implementación de una cola circular. En `const.h` se pueden configurar el tamaño del tablero, las dimensiones de la ventana y la velocidad de las versiones gráficas.
 
 ## Tecnologías
 

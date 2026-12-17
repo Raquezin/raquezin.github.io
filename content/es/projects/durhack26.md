@@ -6,21 +6,27 @@ date: 2026-11-15
 tags: ["vibecode"]
 ---
 
-Un prototipo de navegación que usa la cámara de un móvil e indicaciones de voz para ayudar a personas ciegas o con baja visión a esquivar obstáculos.
+Sight usa la cámara de un móvil y avisos de voz para ayudar a personas ciegas o con baja visión a esquivar obstáculos.
 
 ---
 
 **Enlaces:** [Devpost](https://devpost.com/software/sight-v3qzmw) · [GitHub](https://github.com/raquezin/durhack26)
 
-## Resumen
+## ¿Qué pasa si cambia el camino?
 
-Inés Dávila, Marc Altabella y yo desarrollamos Sight en 24 horas en DurHack 2026, en la Universidad de Durham. El usuario lleva un móvil sujeto al pecho que graba el camino y escucha por los auriculares los avisos de obstáculos y las indicaciones para sortearlos.
+Inés Dávila, Marc Altabella y yo desarrollamos Sight en 24 horas durante DurHack 2026, en la Universidad de Durham. El usuario lleva un móvil sujeto al pecho que graba el camino y escucha las indicaciones por los auriculares.
 
-## Arquitectura del Sistema
+Imagina que oyes «sigue recto» justo cuando alguien se cruza delante de ti. ¿Qué aviso debería sonar primero? ¿Qué hacemos con la indicación anterior?
 
-- **Percepción local.** La GPU de un portátil estima las distancias en cada fotograma. Los modelos de detección y segmentación etiquetan los objetos que capta la cámara.
-- **Avisos de obstáculos.** Si un obstáculo bloquea el paso, Sight reproduce un aviso de voz guardado en memoria. En nuestras pruebas, la mediana fue de **16 ms** desde la llegada del fotograma al portátil hasta el envío del aviso a la salida de audio.
-- **Guía por voz.** Cuando cambia la escena, Gemini usa la imagen y las distancias para sugerir por dónde seguir, y ElevenLabs convierte la indicación en voz. Los avisos urgentes interrumpen la locución. Si el usuario ya ha dejado atrás la escena, Sight descarta la indicación.
+## Cuándo interrumpir una indicación
+
+**Los avisos de obstáculos** se procesan en el portátil. La GPU estima las distancias en cada fotograma e identifica los objetos que hay en el camino. Si algo bloquea el paso, Sight interrumpe la indicación y reproduce un aviso pregrabado.
+
+**Las indicaciones para continuar** tardan más. Cuando cambia la escena, Gemini usa la imagen y las distancias para sugerir por dónde seguir. ElevenLabs convierte la sugerencia en voz. Si el usuario ya ha dejado atrás esa escena, Sight descarta la indicación.
+
+## Qué medimos
+
+Medimos el tiempo desde que el fotograma llegaba al portátil hasta que Sight enviaba el aviso a la salida de audio. La mediana fue de **16 ms**. La medición excluye la captura de la imagen, la transmisión al portátil y la reproducción en los auriculares.
 
 ## Resultados
 
