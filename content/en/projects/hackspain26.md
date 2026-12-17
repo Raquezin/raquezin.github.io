@@ -7,6 +7,10 @@ date: 2026-09-20
 
 Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez and I built **Anti-Ultron** for the HappyRobot challenge at [HackSpain 2026](https://hackspain.com/), held at UPM’s School of Telecommunications Engineering in Madrid from September 18 to 20.
 
+---
+
+**Links:** [GitHub](https://github.com/carlosedm10/agi-jev-containment)
+
 ## What does the person on call see?
 
 Imagine getting a call because an AI agent sent an email. The first thing you’d want to know is what it sent and where that information came from. A log entry that says “email sent” won’t get you very far.
@@ -24,5 +28,3 @@ We compared four models on eight sequences. Jev matched the expected severity ra
 {{< figure src="/blog/anti-ultron/verdicts.png" link="/blog/anti-ultron/verdicts.png" width="1440" height="655" loading="lazy" alt="Severity scores from four models across eight scenarios, with expected ranges shaded grey." caption="Jev rated every sequence within the expected range, including the subtle data leak." >}}
 
 We used Python and FastAPI for the monitor, Neo4j for the event graph and React with Vite for the dashboard.
-
-[View the source code on GitHub](https://github.com/carlosedm10/agi-jev-containment)

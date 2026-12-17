@@ -7,6 +7,10 @@ date: 2026-09-20
 
 Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez y yo creamos **Anti-Ultron** para el reto de HappyRobot en [HackSpain 2026](https://hackspain.com/), que se celebró del 18 al 20 de septiembre en la Escuela Técnica Superior de Ingenieros de Telecomunicación de la UPM, en Madrid.
 
+---
+
+**Enlaces:** [GitHub](https://github.com/carlosedm10/agi-jev-containment)
+
 ## ¿Qué ve la persona de guardia?
 
 Imagina que te llaman porque un agente de IA ha enviado un correo. Lo primero que querrías saber es qué ha enviado y de dónde ha sacado esa información. Una línea en el registro que diga «correo enviado» te sirve de poco.
@@ -24,5 +28,3 @@ Comparamos cuatro modelos con ocho secuencias. Jev acertó tanto el intervalo de
 {{< figure src="/blog/anti-ultron/verdicts.png" link="/blog/anti-ultron/verdicts.png" width="1440" height="655" loading="lazy" alt="Niveles de gravedad de cuatro modelos en ocho escenarios, con los intervalos esperados en gris." caption="Jev situó las ocho secuencias dentro del intervalo previsto, incluida la fuga de datos más difícil de detectar." >}}
 
 Usamos Python y FastAPI para el sistema de supervisión, Neo4j para el grafo de eventos y React con Vite para el panel.
-
-[Ver el código en GitHub](https://github.com/carlosedm10/agi-jev-containment)
