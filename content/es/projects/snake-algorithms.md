@@ -11,7 +11,7 @@ Programé Snake en C11 para poder jugar con el teclado o ver cómo un algoritmo 
 
 **Enlaces:** [GitHub](https://github.com/Raquezin/Snake_algorithms)
 
-{{< screenshot src="snake.png" alt="Una serpiente verde recorre una cuadrícula de 16 por 16 con la cabeza a una casilla de la manzana roja." caption="El jugador automático comprueba si podrá llegar hasta la cola después de comerse la manzana." >}}
+{{< screenshot src="snake.png" alt="Una serpiente verde rodea el tablero rectangular. Una curva de su cuerpo la separa de la manzana roja." caption="El jugador automático comprueba si podrá llegar hasta la cola después de comerse la manzana." >}}
 
 ## ¿Qué pasa después del siguiente bocado?
 
