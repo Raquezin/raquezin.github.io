@@ -11,7 +11,7 @@ Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez and I built **
 
 **Links:** [GitHub](https://github.com/carlosedm10/agi-jev-containment)
 
-{{< screenshot src="anti-ultron.png" alt="AngryRobot dashboard with an agent activity graph on the left and four completed protective actions above the container logs on the right." caption="In this simulated incident, the dashboard shows the Atlas sandbox shutting down and the call to the on-duty responder." >}}
+{{< screenshot src="anti-ultron.webp" alt="AngryRobot dashboard with an agent activity graph on the left and four completed protective actions above the container logs on the right." caption="In this simulated incident, the dashboard shows the Atlas sandbox shutting down and the call to the on-duty responder." >}}
 
 ## What does the person on call see?
 

@@ -12,7 +12,7 @@ I wanted to know how my race times had changed over several seasons. As a compet
 
 **Links:** [Website](https://www.palistapp.com)
 
-{{< screenshot src="palistapp.jpg" alt="PalistApp home screen with links to paddlers, regattas and credits." caption="Start with a paddler to follow a career or a regatta to compare race results." >}}
+{{< screenshot src="palistapp.webp" alt="PalistApp home screen with links to paddlers, regattas and credits." caption="Start with a paddler to follow a career or a regatta to compare race results." >}}
 
 ## When two names belong to one paddler
 

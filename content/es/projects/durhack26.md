@@ -12,7 +12,7 @@ Sight usa la cámara de un móvil y avisos de voz para ayudar a personas ciegas 
 
 **Enlaces:** [Devpost](https://devpost.com/software/sight-v3qzmw) · [GitHub](https://github.com/raquezin/durhack26)
 
-{{< screenshot src="sight.png" alt="Vista de un aula, mapa de profundidad y esquema del camino para esquivar una silla." caption="Sight detecta una silla delante y avisa al peatón de que se detenga y gire a la izquierda." >}}
+{{< screenshot src="sight.webp" alt="Vista de un aula, mapa de profundidad y esquema del camino para esquivar una silla." caption="Sight detecta una silla delante y avisa al peatón de que se detenga y gire a la izquierda." >}}
 
 ## ¿Qué pasa si cambia el camino?
 

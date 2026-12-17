@@ -18,7 +18,7 @@ Dos medios pueden coincidir en que se celebró un acto y dar cifras de asistenci
 
 En HackEurope, en Dublín, desarrollamos FactNews para comparar afirmaciones concretas y mostrar los fragmentos que las respaldan. Que varios medios repitan una afirmación indica cuánto se ha difundido. Por sí solo, ese consenso no demuestra que sea cierta.
 
-{{< screenshot src="factnews.png" alt="Prototipo del panel de noticias con resúmenes, número de fuentes y un enlace de verificación en cada tarjeta." caption="En esta primera versión, los lectores podían iniciar la verificación desde la tarjeta de cada noticia." >}}
+{{< screenshot src="factnews.webp" alt="Prototipo del panel de noticias con resúmenes, número de fuentes y un enlace de verificación en cada tarjeta." caption="En esta primera versión, los lectores podían iniciar la verificación desde la tarjeta de cada noticia." >}}
 
 ## Encontrar los fragmentos relevantes
 

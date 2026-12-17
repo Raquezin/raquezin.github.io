@@ -12,7 +12,7 @@ Blue Lobster simula el desgaste de una impresora 3D HP Metal Jet S100. El operad
 
 **Enlaces:** [Devpost](https://devpost.com/software/blue-lobster) · [GitHub](https://github.com/Raquezin/HackUPC26)
 
-{{< screenshot src="blue-lobster.png" alt="Modelo 3D de la HP Metal Jet S100 con una línea de tiempo debajo y un panel de alertas a la derecha." caption="La línea de tiempo permite retroceder en la simulación para revisar el estado de la impresora antes de una avería." >}}
+{{< screenshot src="blue-lobster.webp" alt="Modelo 3D de la HP Metal Jet S100 con una línea de tiempo debajo y un panel de alertas a la derecha." caption="La línea de tiempo permite retroceder en la simulación para revisar el estado de la impresora antes de una avería." >}}
 
 ## ¿Cuándo conviene cambiar una pieza?
 
