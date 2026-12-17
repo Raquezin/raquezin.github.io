@@ -1,6 +1,7 @@
 ---
 title: "Sight (DurHack 2026)"
 description: "Sight uses a phone camera, a laptop GPU and spoken directions to help blind and visually impaired people navigate around obstacles."
+blurb: "Sight uses video from a phone to warn blind and low-vision pedestrians about obstacles by voice. **1st in the Accenture Track.**"
 date: 2026-11-15
 tags: ["vibecode"]
 ---

@@ -1,6 +1,7 @@
 ---
 title: "Snake Algorithms"
 description: "Snake in C with SDL3, playable by hand or by an AI that chases the apple with BFS and falls back to the longest path to its own tail."
+blurb: "Play Snake or watch the algorithm check for an escape route before it eats each apple. **Built in C with SDL3.**"
 date: 2026-01-20
 ---
 

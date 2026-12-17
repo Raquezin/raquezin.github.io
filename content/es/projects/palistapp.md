@@ -1,6 +1,8 @@
 ---
 title: "PalistApp"
 description: "PalistApp, la plataforma nacional de resultados de piragüismo español: API en Go, PostgreSQL y React/TypeScript, ~100k peticiones en sus primeros 4 días."
+weight: 1
+blurb: "Permite comparar resultados de regatas españolas entre temporadas. La web recibió **más de 100.000 solicitudes en sus primeros cuatro días**."
 date: 2025-04-10
 ---
 

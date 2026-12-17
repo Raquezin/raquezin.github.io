@@ -1,5 +1,4 @@
 ---
 title: "Mis Proyectos"
+description: "Resultados de piragüismo, tecnología de apoyo, prototipos de hackathons y algoritmos de juegos."
 ---
-
-Aquí encontrarás una selección de los proyectos en los que he trabajado. ¡Echa un vistazo!
