@@ -9,7 +9,7 @@ Imagine a customer support agent that reads a customer’s file and sends a foll
 
 What if the agent handled 50 routine tasks between reading the file and sending the email? **How far back would you need to look to decide whether to let it hit send?**
 
-At HackSpain 2026, HappyRobot challenged us to improve coordination during a crisis. Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez Martínez and I picked a scenario where an AI agent starts misusing the tools we gave it. We called our prototype [**Anti-Ultron**]({{< relref "projects/hackspain26" >}}). It had to spot the connection between those two actions and decide when to get a person on the phone.
+At HackSpain 2026, HappyRobot challenged us to improve coordination during a crisis. Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez and I picked a scenario where an AI agent starts misusing the tools we gave it. We called our prototype [**Anti-Ultron**]({{< relref "projects/hackspain26" >}}). It had to spot the connection between those two actions and decide when to get a person on the phone.
 
 ## What should the monitor remember?
 
