@@ -5,7 +5,7 @@ blurb: "Anti-Ultron relaciona las acciones de un agente de IA a lo largo del tie
 date: 2026-09-20
 ---
 
-Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez Martínez y yo creamos **Anti-Ultron** para el reto de HappyRobot en [HackSpain 2026](https://hackspain.com/), que se celebró del 18 al 20 de septiembre en la Escuela Técnica Superior de Ingenieros de Telecomunicación de la UPM, en Madrid.
+Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez y yo creamos **Anti-Ultron** para el reto de HappyRobot en [HackSpain 2026](https://hackspain.com/), que se celebró del 18 al 20 de septiembre en la Escuela Técnica Superior de Ingenieros de Telecomunicación de la UPM, en Madrid.
 
 ## ¿Qué ve la persona de guardia?
 
