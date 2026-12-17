@@ -1,26 +1,32 @@
 ---
 title: "FactNews (HackEurope 2026)"
-description: "FactNews, creado en HackEurope 2026: un verificador de noticias en el que un consejo de LLMs contrasta más de 20 medios para encontrar consenso y hechos discutidos."
+description: "FactNews compara la cobertura de más de 20 medios y muestra los fragmentos que sustentan las distintas versiones de una noticia."
+blurb: "Compara la cobertura de **más de 20 medios** para mostrar en qué coinciden las fuentes y qué afirmaciones están en disputa."
 date: 2026-02-22
 tags: ["vibecode"]
 ---
 
-Un sistema de verificación de noticias basado en el consenso que combate la desinformación mediante análisis de múltiples fuentes impulsado por IA.
+FactNews compara la cobertura de más de 20 medios para mostrar en qué coinciden, dónde discrepan y qué publicó cada uno.
 
 ---
 
 **Enlaces:** [Devpost](https://devpost.com/software/consensus-tdv0el) · [GitHub](https://github.com/Raquezin/HackEurope26)
 
-## Resumen
+## ¿En qué difieren las versiones?
 
-FactNews es una plataforma analítica avanzada que verifica información cruzando múltiples medios de comunicación globales. Al emplear un consejo de Grandes Modelos de Lenguaje (LLMs) y Generación Aumentada por Recuperación (RAG), identifica el consenso, destaca los hechos controvertidos y proporciona resúmenes transparentes y basados en evidencia de los eventos actuales.
+Dos medios pueden coincidir en que se celebró un acto y dar cifras de asistencia distintas. Ese matiz se puede perder fácilmente al resumir la noticia.
 
-## Características Principales
+En HackEurope, en Dublín, desarrollamos FactNews para comparar afirmaciones concretas y mostrar los fragmentos que las respaldan. Que varios medios repitan una afirmación indica cuánto se ha difundido. Por sí solo, ese consenso no demuestra que sea cierta.
 
-- **Agregación de Noticias de Múltiples Fuentes:** Ingestión automatizada de más de 20 medios de noticias principales (BBC, Reuters, CNN, NYT, TechCrunch, etc.) a través de canales RSS.
-- **Consejo de Modelos de IA:** Múltiples LLMs (OpenAI, Anthropic, DeepSeek, Google, etc.) deliberan en paralelo, y un LLM "juez" sintetiza sus conclusiones para reducir el sesgo individual de cada modelo.
-- **RAG Optimizado:** Búsqueda semántica a nivel de fragmentos con un caché de incrustaciones de múltiples niveles (Redis + NPZ local + API fallback) mediante operaciones vectoriales rápidas con NumPy.
-- **Análisis de Sesgo y Divergencia:** Identifica dónde coinciden o discrepan las fuentes, destacando posibles sesgos mediáticos y mostrando hechos controvertidos con evidencia de respaldo.
+## Encontrar los fragmentos relevantes
+
+FactNews recoge artículos de medios como la BBC, Reuters y CNN a través de RSS. Divide cada artículo en fragmentos y usa NumPy para localizar los que tienen un significado parecido, aunque estén redactados de forma distinta.
+
+Para evitar calcular dos veces la representación vectorial de un fragmento, el servidor la busca primero en Redis y después en un archivo NPZ local. Solo consulta la API si no la encuentra en ninguno de los dos.
+
+## Comparar las versiones
+
+Modelos de OpenAI, Anthropic, Google y DeepSeek analizan los fragmentos en paralelo. Un último modelo compara sus conclusiones y resume las coincidencias y discrepancias junto a los pasajes que las respaldan. Así el lector puede comprobar qué dijo cada fuente.
 
 ## Tecnologías
 

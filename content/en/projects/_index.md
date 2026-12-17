@@ -1,5 +1,4 @@
 ---
 title: "My Projects"
+description: "Kayaking results, assistive technology, hackathon prototypes and game algorithms."
 ---
-
-Here you'll find a selection of the projects I've worked on. Take a look!

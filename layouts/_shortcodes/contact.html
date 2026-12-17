@@ -1,0 +1,6 @@
+<p>
+  {{ range site.Params.social }}
+    {{ partial "link.html" (dict "href" .href "text" .label) }} ·
+  {{ end }}
+  {{ partial "cv_link.html" "CV (PDF)" }}
+</p>

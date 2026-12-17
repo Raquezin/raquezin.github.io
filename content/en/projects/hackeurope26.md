@@ -1,26 +1,32 @@
 ---
 title: "FactNews (HackEurope 2026)"
-description: "FactNews, built at HackEurope 2026: a news verification system where a council of LLMs cross-checks 20+ outlets to find consensus and contested facts."
+description: "FactNews compares reporting across 20+ news outlets and shows the passages behind shared and disputed claims."
+blurb: "Compares coverage from **20+ news outlets** to show where sources agree and which claims they dispute."
 date: 2026-02-22
 tags: ["vibecode"]
 ---
 
-A Consensus-Driven News Verification System fighting misinformation through AI-powered multi-source analysis.
+FactNews compares coverage from more than 20 news outlets and shows which claims the sources agree on, where they differ and what each outlet reported.
 
 ---
 
 **Links:** [Devpost](https://devpost.com/software/consensus-tdv0el) · [GitHub](https://github.com/Raquezin/HackEurope26)
 
-## Overview
+## Where do the accounts diverge?
 
-FactNews is an advanced analytical platform that cross-verifies news information across multiple global media outlets. By employing a council of Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG), it identifies consensus, highlights contested facts, and provides transparent, evidence-based summaries of current events.
+Two outlets might agree that an event happened but give different estimates of how many people attended. A single summary can easily lose that distinction.
 
-## Key Features
+At HackEurope in Dublin, we built FactNews to compare individual claims and show readers the passages behind them. Agreement tells you how widely a claim appears in the coverage. It can’t establish whether the claim is true.
 
-- **Multi-Source News Aggregation:** Automated ingestion from 20+ major news outlets (BBC, Reuters, CNN, NYT, TechCrunch, etc.) via RSS feeds.
-- **AI Model Council:** Multiple LLMs (OpenAI, Anthropic, DeepSeek, Google, etc.) deliberate in parallel, and a "judge" LLM synthesizes their conclusions to reduce individual model bias.
-- **Optimized RAG:** Chunk-level semantic search with a multi-tiered embedding cache (Redis + local NPZ + API fallback) using fast NumPy vector operations.
-- **Bias & Divergence Analysis:** Identifies where sources agree or disagree, highlighting potential media bias and showing contested facts with supporting evidence.
+## Finding the relevant passages
+
+FactNews collects articles through RSS feeds from outlets including BBC, Reuters and CNN. It splits each article into passages and uses NumPy to find passages with similar meanings, even when the wording differs.
+
+To avoid computing the same embedding twice, the backend checks Redis first, then a local NPZ file. It calls the embedding API only if both lookups miss.
+
+## Comparing the accounts
+
+Models from OpenAI, Anthropic, Google and DeepSeek analyze the retrieved passages in parallel. A final model compares their conclusions and summarizes the points of agreement and disagreement alongside the supporting passages. Readers can then check how each source described the claim.
 
 ## Tech Stack
 

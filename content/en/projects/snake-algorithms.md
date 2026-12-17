@@ -1,33 +1,33 @@
 ---
 title: "Snake Algorithms"
-description: "Snake in C with SDL3, playable by hand or by an AI that chases the apple with BFS and falls back to the longest path to its own tail."
+description: "Snake in C11 and SDL3 with an automated player that simulates eating the apple and checks for a route back to its tail."
+blurb: "Play Snake or watch the algorithm check for an escape route before it eats each apple. **Built in C with SDL3.**"
 date: 2026-01-20
 ---
 
-The classic Snake game written in C, with an AI that plays it on its own.
+I wrote Snake in C11 so I could play it myself or watch an algorithm decide when to go after the apple.
 
 ---
 
 **Links:** [GitHub](https://github.com/Raquezin/Snake_algorithms)
 
-## Overview
+## What happens after the next bite?
 
-A from-scratch Snake in C11 with two modes: in **person mode** you steer with the keyboard, and in **machine mode** an algorithm picks every move. Inspired by [this video](https://youtu.be/BCpKJrGHBJA).
+[This video](https://youtu.be/BCpKJrGHBJA) inspired me to build a Snake player. The interesting part was what happens when the shortest route to the apple leaves the snake boxed in by its own body.
 
-## How the AI Plays
+## Looking one meal ahead
 
-On every tick the AI decides its next move in three steps:
+On every move, the algorithm follows these steps.
 
-1. **Shortest path to the apple:** A breadth-first search (BFS) finds the shortest route from the head to the apple, discarding routes that would leave an isolated cell behind.
-2. **Can it still reach its tail?** The AI simulates following that route and eating the apple, then runs a second BFS from the new head to the tail. If the tail is reachable, the snake still has an escape route after eating, so it takes the route to the apple.
-3. **Otherwise, the longest path to the tail:** If there is no route to the apple, or the tail would be out of reach after eating, the snake follows its own tail instead. It finds a route to the tail with BFS, then keeps widening each step with short detours of up to two extra cells until no more fit, making the route as long as it can. The tail keeps moving out of the way, and the extra moves give the board time to open up a safe route to the apple.
+1. **Find a route.** A breadth-first search (BFS) looks for the shortest path to the apple, rejecting routes that would leave an isolated cell.
+2. **Simulate the bite.** The algorithm simulates the snake following that path and growing by one cell. A second BFS checks whether the new head can still reach the tail. If it can, the algorithm takes the first step toward the apple.
+3. **Buy time.** If the apple is unreachable or the escape check fails, the algorithm finds a path to the tail. It lengthens that path with two-cell detours wherever they fit. As the tail moves, it frees up space that might open a route to the apple on a later turn.
 
-## Implementation
+## One game, four ways to play
 
-- **Shared core:** The game rules (`game.c`) and the AI (`ai.c`) live in one place and every executable reuses them.
-- **Circular queue:** One circular queue stores both the snake's body and the BFS frontier.
-- **Four front-ends:** Graphical (SDL3) and terminal versions of both modes. The two SDL builds share the same window code and only differ in whether the keyboard or the AI chooses the direction. The front-ends were generated with Claude Opus.
-- **Configurable:** Grid size, window size and the speed of the SDL versions are set in `const.h`.
+Both keyboard and automated play work in the terminal and in an SDL3 window. All four builds share the rules in `game.c` and the automated player in `ai.c`. The two SDL3 builds share their window code, too. I used Claude Opus to generate the frontends.
+
+The snake’s body and the BFS frontier use the same circular queue implementation. Grid size, window dimensions and SDL3 playback speed are configurable in `const.h`.
 
 ## Tech Stack
 
