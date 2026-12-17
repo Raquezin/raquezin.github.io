@@ -11,6 +11,8 @@ I wrote Snake in C11 so I could play it myself or watch an algorithm decide when
 
 **Links:** [GitHub](https://github.com/Raquezin/Snake_algorithms)
 
+{{< screenshot src="snake.webp" alt="A green snake loops around a wide board with a red apple just beyond a bend in its body." caption="The automated player checks whether it can still reach its tail after eating the apple." >}}
+
 ## What happens after the next bite?
 
 [This video](https://youtu.be/BCpKJrGHBJA) inspired me to build a Snake player. The interesting part was what happens when the shortest route to the apple leaves the snake boxed in by its own body.

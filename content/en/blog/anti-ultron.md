@@ -41,7 +41,7 @@ We compared four models on eight sequences of tool calls. For a verdict to count
 
 Jev, Gemma 4 and DeepSeek V4 Flash got all eight right. Qwen 3.6 got six. Figure 1 shows where the two misses fell relative to the expected severity range.
 
-{{< figure src="/blog/anti-ultron/verdicts.png" link="/blog/anti-ultron/verdicts.png" caption="Figure 1. Each bar shows one model’s severity rating. The grey bands mark the acceptable range for each sequence." width="1440" height="655" loading="lazy" alt="Severity predictions for eight sequences. Qwen rates the ambiguous case L4 and the subtle data leak L1, both outside the shaded expected ranges." >}}
+{{< figure src="/blog/anti-ultron/verdicts.webp" link="/blog/anti-ultron/verdicts.webp" caption="Figure 1. Each bar shows one model’s severity rating. The grey bands mark the acceptable range for each sequence." width="1440" height="655" loading="lazy" alt="Severity predictions for eight sequences. Qwen rates the ambiguous case L4 and the subtle data leak L1, both outside the shaded expected ranges." >}}
 
 Qwen would have woken someone up over an ambiguous sequence. In the other case, it treated a subtle data leak as routine. A single accuracy score gives those mistakes equal weight. The person on call would probably have a different opinion.
 
@@ -49,7 +49,7 @@ Qwen would have woken someone up over an ambiguous sequence. In the other case, 
 
 We had to wait for a verdict before letting a tool call proceed, so we timed each model. Figure 2 shows why we measured both time to verdict and output speed. Jev generated just 48 tokens per second, the lowest rate of the four, yet returned a verdict in **1.85 seconds on average**. Qwen generated 253 tokens per second and took 4.41 seconds.
 
-{{< figure src="/blog/anti-ultron/latency.png" link="/blog/anti-ultron/latency.png" caption="Figure 2. Average time per call on the left and tokens generated per second on the right. Jev took the least time despite generating fewer tokens per second." width="1440" height="576" loading="lazy" alt="Mean time per call was 1.85 seconds for Jev, 2.21 for DeepSeek, 4.08 for Gemma and 4.41 for Qwen. The second chart compares output tokens per second." >}}
+{{< figure src="/blog/anti-ultron/latency.webp" link="/blog/anti-ultron/latency.webp" caption="Figure 2. Average time per call on the left and tokens generated per second on the right. Jev took the least time despite generating fewer tokens per second." width="1440" height="576" loading="lazy" alt="Mean time per call was 1.85 seconds for Jev, 2.21 for DeepSeek, 4.08 for Gemma and 4.41 for Qwen. The second chart compares output tokens per second." >}}
 
 Even 1.85 seconds adds up. Ten sequential checks at that average would leave the agent waiting for almost 19 seconds.
 

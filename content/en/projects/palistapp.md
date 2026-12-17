@@ -6,7 +6,13 @@ blurb: "Paddlers can compare race results across seasons in Spain. The site hand
 date: 2025-04-10
 ---
 
-I wanted to know how my race times had changed over several seasons. As a competitive kayaker in Spain, that meant finding each regatta’s results, opening a PDF and searching for my name. I built [PalistApp](https://www.palistapp.com) so paddlers and coaches could look up a whole racing history in one place.
+I wanted to know how my race times had changed over several seasons. As a competitive kayaker in Spain, that meant finding each regatta’s results, opening a PDF and searching for my name. I built PalistApp so paddlers and coaches could look up a whole racing history in one place.
+
+---
+
+**Links:** [Website](https://www.palistapp.com)
+
+{{< screenshot src="palistapp.webp" alt="PalistApp home screen with links to paddlers, regattas and credits." caption="Start with a paddler to follow a career or a regatta to compare race results." >}}
 
 ## When two names belong to one paddler
 
@@ -25,5 +31,3 @@ At a regatta, I want to check results on my phone. Back home, I might want to co
 ## The first four days
 
 PalistApp handled **more than 100,000 requests** in its first four days on that free tier. Paddlers, coaches and the Spanish canoeing federation have used it to look up results.
-
-[Explore PalistApp →](https://www.palistapp.com)

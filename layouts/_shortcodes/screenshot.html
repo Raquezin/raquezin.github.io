@@ -1,0 +1,13 @@
+{{- $image := resources.Get (printf "projects/%s" (.Get "src")) -}}
+{{- $small := $image.Resize "720x webp q90" -}}
+{{- $large := $image.Resize (printf "%.0fx webp q90" (math.Min 1440 $image.Width)) -}}
+<figure>
+  <a href="{{ $image.RelPermalink }}">
+    <img src="{{ $small.RelPermalink }}"
+         srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+         sizes="(max-width: 800px) 90vw, 720px"
+         width="{{ $small.Width }}" height="{{ $small.Height }}"
+         alt="{{ .Get "alt" }}" loading="lazy">
+  </a>
+  <figcaption><p>{{ .Get "caption" }}</p></figcaption>
+</figure>
