@@ -11,7 +11,7 @@ I wrote Snake in C11 so I could play it myself or watch an algorithm decide when
 
 **Links:** [GitHub](https://github.com/Raquezin/Snake_algorithms)
 
-{{< screenshot src="snake.png" alt="A green snake doubles back across a dark grid. Its pale head is on the left and a red apple sits near the bottom." caption="The automated player checks whether it can still reach its tail after eating the apple." >}}
+{{< screenshot src="snake.png" alt="A green snake winds across a 16 by 16 grid, its head one square away from a red apple." caption="The automated player checks whether it can still reach its tail after eating the apple." >}}
 
 ## What happens after the next bite?
 
