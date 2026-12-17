@@ -6,23 +6,25 @@ date: 2026-04-26
 tags: ["vibecode"]
 ---
 
-Un sistema de mantenimiento predictivo y Co-Piloto Digital para la impresora 3D HP Metal Jet S100.
+Blue Lobster simula el desgaste de una impresora 3D HP Metal Jet S100. El operador puede retroceder en la simulación para revisar las lecturas previas a una avería.
 
 ---
 
 **Enlaces:** [Devpost](https://devpost.com/software/blue-lobster) · [GitHub](https://github.com/Raquezin/HackUPC26)
 
-## Resumen
+## ¿Cuándo conviene cambiar una pieza?
 
-Inés Dávila, Marc Altabella, Pablo Cobos y yo construimos Blue Lobster en 36 horas durante HackUPC en Barcelona. El gemelo digital simula el desgaste de los componentes de la impresora 3D HP Metal Jet S100. Desde el panel, un operador puede revisar las lecturas previas a un fallo y preguntarle al copiloto qué ocurrió.
+Inés Dávila, Marc Altabella, Pablo Cobos y yo desarrollamos Blue Lobster en 36 horas durante HackUPC en Barcelona. Queríamos estudiar una decisión de mantenimiento. Si cambias una pieza demasiado pronto, desaprovechas parte de su vida útil. Si esperas demasiado, te arriesgas a que se averíe la impresora.
 
-## Arquitectura del Sistema
+## Probar distintas estrategias de mantenimiento
 
-El proyecto está estructurado en tres capas integradas para manejar telemetría de máquinas complejas y razonamiento de mantenimiento:
+Construimos un gemelo digital en PyTorch para simular el desgaste de los componentes. Así pudimos probar distintas decisiones sin dañar una impresora real. Una Deep Q-Network aprendió cuándo intervenir teniendo en cuenta el coste del mantenimiento y el riesgo de avería.
 
-- **Física y Machine Learning:** En lugar de depender de una máquina física, construimos un gemelo digital usando PyTorch que simula la degradación de componentes críticos. Un agente Deep Q-Network (DQN) aprende estrategias de mantenimiento equilibrando los costos de intervención contra los riesgos de falla.
-- **Backend del Co-Piloto Digital:** Una aplicación FastAPI que sirve de puente entre la base de datos y la IA. Utiliza Google Gemini como agente de diagnóstico, estrictamente anclado a instantes específicos de la base de datos. La telemetría de series temporales se comprime usando `pytoony` para optimizar el uso de tokens.
-- **Frontend Interactivo 3D:** Un panel construido con Next.js App Router y Tailwind CSS que proporciona la interfaz para el operador. Cuenta con un gemelo digital 3D construido con React Three Fiber, permitiendo a los usuarios retroceder o avanzar en el tiempo, inspeccionar fallos de hardware e interactuar con el copiloto de IA flotante.
+## Reconstruir una avería
+
+Desde un panel 3D hecho con React Three Fiber, el operador puede retroceder en la simulación. Al elegir un instante, puede inspeccionar el estado de la impresora o preguntarle al asistente qué cambió antes del fallo.
+
+El servidor de FastAPI recupera de SQLite las lecturas de los pasos seleccionados. Usamos `pytoony` para comprimir la serie temporal antes de enviársela a Gemini. Así redujimos el número de tokens y le dimos al modelo los mismos datos que el operador veía en pantalla.
 
 ## Tecnologías
 

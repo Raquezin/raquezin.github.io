@@ -1,32 +1,29 @@
 ---
 title: "PalistApp"
-description: "PalistApp, the national platform for Spanish canoeing results: Go API, PostgreSQL and React/TypeScript, ~100k requests in its first 4 days."
+description: "How I built PalistApp to turn scattered Spanish canoeing results into searchable race histories with Go, PostgreSQL and React."
 weight: 1
 blurb: "Paddlers can compare race results across seasons in Spain. The site handled **over 100,000 requests in its first four days**."
 date: 2025-04-10
 ---
 
-The national standard platform for Spanish canoeing data analytics, tracking results, races, and competitors.
+I wanted to know how my race times had changed over several seasons. As a competitive kayaker in Spain, that meant finding each regatta’s results, opening a PDF and searching for my name. I built [PalistApp](https://www.palistapp.com) so paddlers and coaches could look up a whole racing history in one place.
 
----
+## When two names belong to one paddler
 
-**Links:** [Web](https://www.palistapp.com)
+A misspelled surname can split one paddler’s results across two profiles. A duplicate ID can do the opposite and put two people’s times on the same record. Either way, a comparison across seasons becomes misleading.
 
-## The Problem
+I wrote a scraper to collect published results from several sources. Before loading them into PostgreSQL, I standardized date formats, cleaned up variations in names and checked for duplicate IDs.
 
-As a competitive canoeist, I was frustrated by the sport's fragmented data landscape. National race results were buried in 90s-era government PDFs and broken legacy websites. Data was often missing, inconsistently formatted, or manually entered with errors. I built PalistApp to centralize and clean this data, providing the community with a modern, real-time analytics tool.
+## From the archive to the riverbank
 
-## Technical Implementation
+At a regatta, I want to check results on my phone. Back home, I might want to compare a decade of races. Those two uses shaped how I built the app.
 
-I built the entire stack from scratch focusing on performance and data integrity:
+- **PostgreSQL** stores the relationships between paddlers, races and results. I indexed the tables to speed up lookups across seasons.
+- **Go** serves the results through an API. I aimed for response times under 100 ms on Render’s free tier.
+- **React and TypeScript** power the interface. I designed the results tables to keep times and placements readable on a phone.
 
-- **ETL Pipeline:** A custom scraping engine to aggregate data from multiple legacy sources, with a complex data normalization and cleaning layer to handle misspelled names, inconsistent dates, and duplicate IDs.
-- **Database:** PostgreSQL schema optimized for complex relational queries (e.g., tracking an athlete's 10-year career progression) and indexing strategies for high performance.
-- **Backend:** Go API designed for sub-100ms latency, enabling the system to run efficiently on free-tier infrastructure (Render).
-- **Frontend:** React/TypeScript + Vite, featuring a "data-dense" yet mobile-responsive interface designed for athletes to use riverside during competitions.
+## The first four days
 
-## Impact & Numbers
+PalistApp handled **more than 100,000 requests** in its first four days on that free tier. Paddlers, coaches and the Spanish canoeing federation have used it to look up results.
 
-The launch was explosive. Within the first 96 hours, the platform received and processed over **100,000 requests** and handled the traffic spike seamlessly on its free-tier infrastructure.
-
-PalistApp effectively became the industry standard for the sport overnight. It is now the primary resource used by athletes, coaches, and the national federation, replacing the government’s own legacy infrastructure through sheer utility and superior UX.
+[Explore PalistApp →](https://www.palistapp.com)
