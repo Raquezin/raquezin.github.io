@@ -10,7 +10,7 @@ years:
         url: "https://www.linkedin.com/posts/newyearemprendedor-ugcPost-7424038718103068672-nlNE"
       - name: "HackEurope"
         date: "21/02 - 22/02"
-        url: "https://www.linkedin.com/posts/fgiraldezc_30-hours-3-cities-1000-builders-just-activity-7434889558040866816-X5C5"
+        pageRef: "/projects/hackeurope26"
       - name_es: "Organizador y Juez @ Olimpiada Informática Andaluza 2026"
         name_en: "Organizer & Judge @ Andalusian Olympiad in Informatics 2026"
         date: "06/03"
@@ -20,7 +20,7 @@ years:
         url: "https://www.linkedin.com/posts/fgiraldezc_english-below-mi-primer-ada-byron-el-ugcPost-7455336280516734976-qNdP"
       - name: "HackUPC"
         date: "24/04 - 26/04"
-        url: "https://github.com/Raquezin/HackUPC26"
+        pageRef: "/projects/hackupc26"
       - name_es: "1er Puesto @ ETSII Emprende"
         name_en: "1st Place @ ETSII Emprende"
         date: "29/05"
@@ -33,7 +33,7 @@ years:
       - name_es: "1er Puesto en el reto de Accenture y 3er Puesto en el CTF de Qube Research & Technologies x OpenAI @ DurHack (Sight)"
         name_en: "1st Place in the Accenture Track & 3rd Place in the Qube Research & Technologies x OpenAI CTF @ DurHack (Sight)"
         date: "14/11 - 15/11"
-        url: "https://github.com/raquezin/durhack26"
+        pageRef: "/projects/durhack26"
 
   - year: 2025
     events:
@@ -46,7 +46,7 @@ years:
         url: "https://homimatch.com/"
       - name: "PalistApp"
         date: "10/04"
-        url: "https://www.palistapp.com"
+        pageRef: "/projects/palistapp"
       - name_es: "Juez Voluntario @ AdaByron"
         name_en: "Volunteer Judge @ AdaByron"
         date: "25/04"

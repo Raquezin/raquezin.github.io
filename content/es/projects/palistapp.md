@@ -4,6 +4,7 @@ description: "Cómo reuní los resultados del piragüismo español en PalistApp 
 weight: 1
 blurb: "Permite comparar resultados de regatas españolas entre temporadas. La web recibió **más de 100.000 solicitudes en sus primeros cuatro días**."
 date: 2025-04-10
+image: "projects/palistapp.webp"
 ---
 
 Quería saber cómo habían evolucionado mis tiempos a lo largo de varias temporadas. Para averiguarlo tenía que localizar los resultados de cada regata, abrir un PDF y buscar mi nombre. Creé PalistApp para que palistas y entrenadores pudiéramos consultar todo ese historial en un solo sitio.

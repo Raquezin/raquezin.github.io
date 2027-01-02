@@ -3,6 +3,7 @@ title: "Anti-Ultron (HackSpain 2026)"
 description: "We built Anti-Ultron at HackSpain in Madrid to trace AI agent activity, spot risky sequences of tool calls and alert the person on duty."
 blurb: "Anti-Ultron connects an AI agent’s actions across time and calls the person on duty when a sequence looks critical."
 date: 2026-09-20
+image: "projects/anti-ultron.webp"
 ---
 
 Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez and I built **Anti-Ultron** for the HappyRobot challenge at [HackSpain 2026](https://hackspain.com/), held at UPM’s School of Telecommunications Engineering in Madrid from September 18 to 20.

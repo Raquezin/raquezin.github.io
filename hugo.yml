@@ -46,9 +46,11 @@ languages:
     contentDir: content/en
     params:
       lang_name: "English"
+      og_locale: "en_US"
   es:
     label: "🇪🇸"
     weight: 2
     contentDir: content/es
     params:
       lang_name: "Español"
+      og_locale: "es_ES"

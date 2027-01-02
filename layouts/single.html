@@ -1,16 +1,20 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
 {{ if not .Date.IsZero }}
-<p class="byline">{{ partial "page_date.html" . }}{{ partial "vibecode_badge.html" . }}</p>
+<p class="byline">
+  {{- partial "page_date.html" . -}}
+  {{- if eq .Section "blog" }}<span>· {{ .ReadingTime }} {{ T "reading_time" }}</span>{{ end -}}
+  {{- partial "vibecode_badge.html" . -}}
+</p>
 {{ end }}
 <div class="content">
   {{ .Content }}
 </div>
-{{ if eq .Section "projects" }}
+{{ if or (eq .Section "projects") (eq .Section "blog") }}
 <div class="project-links">
-  <a href="{{ .CurrentSection.RelPermalink }}">← {{ T "all_projects" }}</a>
+  <a href="{{ .CurrentSection.RelPermalink }}">← {{ T (cond (eq .Section "projects") "all_projects" "all_posts") }}</a>
   {{ with .PrevInSection }}
-  <a href="{{ .RelPermalink }}">{{ T "next_project" }} {{ .LinkTitle }} →</a>
+  <a href="{{ .RelPermalink }}">{{ T (cond (eq $.Section "projects") "next_project" "next_post") }} {{ .LinkTitle }} →</a>
   {{ end }}
 </div>
 {{ end }}

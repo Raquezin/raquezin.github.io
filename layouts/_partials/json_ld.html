@@ -1,0 +1,81 @@
+{{- $description := .description -}}
+{{- $title := .title -}}
+{{- $imageURL := .imageURL -}}
+{{- $page := .page -}}
+{{- $ISO8601 := "2006-01-02T15:04:05-07:00" -}}
+
+{{- $sameAs := slice -}}
+{{- range site.Params.social -}}
+  {{- if or (hasPrefix .href "https://") (hasPrefix .href "http://") -}}
+    {{- $sameAs = $sameAs | append .href -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $person := dict
+  "@type" "Person"
+  "name" site.Copyright
+  "url" hugo.Sites.Default.Home.Permalink
+  "sameAs" $sameAs
+-}}
+
+{{- $schema := dict -}}
+{{- if $page.IsHome -}}
+  {{- $website := dict
+    "@type" "WebSite"
+    "name" site.Copyright
+    "url" $page.Permalink
+    "inLanguage" $page.Lang
+    "description" $description
+  -}}
+  {{- $homePerson := merge $person (dict "description" $description) -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@graph" (slice $website $homePerson)
+  -}}
+{{- else if and $page.IsPage (eq $page.Section "blog") -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" $title
+    "description" $description
+    "url" $page.Permalink
+    "inLanguage" $page.Lang
+    "author" $person
+  -}}
+  {{- with $imageURL }}{{ $schema = merge $schema (dict "image" .) }}{{ end -}}
+  {{- if not $page.PublishDate.IsZero }}{{ $schema = merge $schema (dict "datePublished" ($page.PublishDate.Format $ISO8601)) }}{{ end -}}
+  {{- if not $page.Lastmod.IsZero }}{{ $schema = merge $schema (dict "dateModified" ($page.Lastmod.Format $ISO8601)) }}{{ end -}}
+{{- else if and $page.IsPage (eq $page.Section "projects") -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" "CreativeWork"
+    "name" $title
+    "description" $description
+    "url" $page.Permalink
+    "inLanguage" $page.Lang
+    "author" $person
+  -}}
+  {{- with $imageURL }}{{ $schema = merge $schema (dict "image" .) }}{{ end -}}
+  {{- if not $page.PublishDate.IsZero }}{{ $schema = merge $schema (dict "datePublished" ($page.PublishDate.Format $ISO8601)) }}{{ end -}}
+{{- else if and $page.IsPage (eq $page.File.ContentBaseName "about") -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" "ProfilePage"
+    "name" $title
+    "description" $description
+    "url" $page.Permalink
+    "inLanguage" $page.Lang
+    "mainEntity" $person
+  -}}
+{{- else -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" "WebPage"
+    "name" $title
+    "description" $description
+    "url" $page.Permalink
+    "inLanguage" $page.Lang
+    "author" $person
+  -}}
+{{- end -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
