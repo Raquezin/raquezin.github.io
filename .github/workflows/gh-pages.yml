@@ -5,15 +5,22 @@ on:
     branches:
       - main
 
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     permissions:
       contents: write
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: "latest"
