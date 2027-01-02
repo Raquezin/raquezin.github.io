@@ -1,0 +1,36 @@
+name: Portfolio quality
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: latest
+          extended: true
+      - uses: actions/cache@v5
+        with:
+          path: resources/_gen
+          key: hugo-resources-${{ runner.os }}-${{ hashFiles('assets/**/*.webp', 'layouts/_shortcodes/screenshot.html') }}
+          restore-keys: |
+            hugo-resources-${{ runner.os }}-
+      - name: Build production site
+        run: hugo --minify --gc --panicOnWarning
+      - name: Check links, anchors and images
+        run: python3 scripts/check_site.py

@@ -5,19 +5,32 @@ on:
     branches:
       - main
 
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
 
     permissions:
       contents: write
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: "latest"
           extended: true
+      - uses: actions/cache@v5
+        with:
+          path: resources/_gen
+          key: hugo-resources-${{ runner.os }}-${{ hashFiles('assets/**/*.webp', 'layouts/_shortcodes/screenshot.html') }}
+          restore-keys: |
+            hugo-resources-${{ runner.os }}-
       - run: hugo --minify --gc
 
       - uses: peaceiris/actions-gh-pages@v4
