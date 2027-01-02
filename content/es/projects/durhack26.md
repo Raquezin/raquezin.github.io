@@ -30,6 +30,8 @@ Imagina que oyes «sigue recto» justo cuando alguien se cruza delante de ti. ¿
 
 Medimos el tiempo desde que el fotograma llegaba al portátil hasta que Sight enviaba el aviso a la salida de audio. La mediana fue de **16 ms**. La medición excluye la captura de la imagen, la transmisión al portátil y la reproducción en los auriculares.
 
+En el [artículo técnico]({{< relref "blog/sight" >}}) detallo el cálculo de profundidad sobre el plano del suelo, el árbitro de prioridades de audio y las mediciones completas de latencia.
+
 ## Resultados
 
 DurHack reunió a 690 participantes. Competimos en tres retos.
