@@ -31,3 +31,5 @@ En una regata quiero consultar los resultados desde el móvil. En casa quizá qu
 ## Los primeros cuatro días
 
 PalistApp procesó **más de 100.000 solicitudes** en sus primeros cuatro días con ese plan gratuito. La han utilizado palistas, entrenadores y la federación española de piragüismo para consultar resultados.
+
+En el [artículo técnico]({{< relref "blog/palistapp" >}}) detallo el scraper, las 843 reglas de equivalencia de nombres, las comprobaciones de integridad y la API en Go.

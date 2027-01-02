@@ -31,3 +31,5 @@ At a regatta, I want to check results on my phone. Back home, I might want to co
 ## The first four days
 
 PalistApp handled **more than 100,000 requests** in its first four days on that free tier. Paddlers, coaches and the Spanish canoeing federation have used it to look up results.
+
+The [technical write-up]({{< relref "blog/palistapp" >}}) goes deeper into the scraper, the 843 name-alias rules, the integrity checks and the Go API.

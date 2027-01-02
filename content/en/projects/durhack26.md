@@ -30,6 +30,8 @@ Our prototype had to handle a timing problem. Imagine hearing “keep going” j
 
 We started the clock when a frame reached the laptop and stopped it when Sight sent the warning to the audio output. The median was **16 ms**. Camera capture, transmission to the laptop and playback through the headphones fall outside that measurement.
 
+The [technical write-up]({{< relref "blog/sight" >}}) walks through the floor-plane depth grid, the priority speech arbiter and the full latency benchmarks.
+
 ## Results
 
 DurHack brought together 690 participants. We competed in three tracks.
