@@ -3,6 +3,7 @@ title: "Anti-Ultron (HackSpain 2026)"
 description: "En HackSpain Madrid creamos Anti-Ultron para detectar secuencias de acciones peligrosas en agentes de IA y avisar a la persona de guardia."
 blurb: "Anti-Ultron relaciona las acciones de un agente de IA a lo largo del tiempo y llama a la persona de guardia si detecta un riesgo crítico."
 date: 2026-09-20
+image: "projects/anti-ultron.webp"
 ---
 
 Marc Altabella, Pablo Cobo, Jon Ortega, Carlos Eduardo Domínguez y yo creamos **Anti-Ultron** para el reto de HappyRobot en [HackSpain 2026](https://hackspain.com/), que se celebró del 18 al 20 de septiembre en la Escuela Técnica Superior de Ingenieros de Telecomunicación de la UPM, en Madrid.

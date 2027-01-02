@@ -1,13 +1,23 @@
 {{- $image := resources.Get (printf "projects/%s" (.Get "src")) -}}
+{{- $origSize := len $image.Content -}}
 {{- $small := $image.Resize "720x webp q90" -}}
 {{- $large := $image.Resize (printf "%.0fx webp q90" (math.Min 1440 $image.Width)) -}}
+{{- $useOrig := le $origSize (len $small.Content) -}}
+{{- $loading := .Get "loading" | default "eager" -}}
 <figure>
   <a href="{{ $image.RelPermalink }}">
+    {{- if $useOrig }}
+    <img src="{{ $image.RelPermalink }}"
+         width="{{ $image.Width }}" height="{{ $image.Height }}"
+         alt="{{ .Get "alt" }}" loading="{{ $loading }}"{{ if eq $loading "eager" }} fetchpriority="high"{{ end }} decoding="async">
+    {{- else }}
+    {{- $largeImg := cond (lt (len $large.Content) $origSize) $large $image -}}
     <img src="{{ $small.RelPermalink }}"
-         srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+         srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $largeImg.RelPermalink }} {{ $largeImg.Width }}w"
          sizes="(max-width: 800px) 90vw, 720px"
          width="{{ $small.Width }}" height="{{ $small.Height }}"
-         alt="{{ .Get "alt" }}" loading="lazy">
+         alt="{{ .Get "alt" }}" loading="{{ $loading }}"{{ if eq $loading "eager" }} fetchpriority="high"{{ end }} decoding="async">
+    {{- end }}
   </a>
   <figcaption><p>{{ .Get "caption" }}</p></figcaption>
 </figure>

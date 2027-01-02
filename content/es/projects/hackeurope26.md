@@ -3,6 +3,7 @@ title: "FactNews (HackEurope 2026)"
 description: "FactNews compara la cobertura de más de 20 medios y muestra los fragmentos que sustentan las distintas versiones de una noticia."
 blurb: "Compara la cobertura de **más de 20 medios** para mostrar en qué coinciden las fuentes y qué afirmaciones están en disputa."
 date: 2026-02-22
+image: "projects/factnews.webp"
 tags: ["vibecode"]
 ---
 
@@ -10,7 +11,7 @@ FactNews compara la cobertura de más de 20 medios para mostrar en qué coincide
 
 ---
 
-**Enlaces:** [Devpost](https://devpost.com/software/consensus-tdv0el) · [GitHub](https://github.com/Raquezin/HackEurope26)
+**Enlaces:** [Devpost](https://devpost.com/software/consensus-tdv0el) · [GitHub](https://github.com/Raquezin/HackEurope26) · [LinkedIn](https://www.linkedin.com/posts/fgiraldezc_30-hours-3-cities-1000-builders-just-activity-7434889558040866816-X5C5)
 
 ## ¿En qué difieren las versiones?
 

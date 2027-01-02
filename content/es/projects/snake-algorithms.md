@@ -3,6 +3,7 @@ title: "Snake Algorithms"
 description: "Snake en C11 y SDL3 con un jugador automático que simula el siguiente bocado y comprueba si aún puede llegar hasta la cola."
 blurb: "Juega a Snake o mira cómo el algoritmo busca una vía de escape antes de comer cada manzana. **Programado en C con SDL3.**"
 date: 2026-01-20
+image: "projects/snake.webp"
 ---
 
 Programé Snake en C11 para poder jugar con el teclado o ver cómo un algoritmo decide cuándo ir a por la manzana.

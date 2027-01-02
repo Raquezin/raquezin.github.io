@@ -1,0 +1,36 @@
+{{- $src := .Get "src" -}}
+{{- $asset := resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- $link := .Get "link" -}}
+{{- $loading := .Get "loading" | default "lazy" -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- if $asset -}}
+    {{- $origSize := len $asset.Content -}}
+    {{- $small := $asset.Resize "720x webp q90" -}}
+    {{- $large := $asset.Resize (printf "%.0fx webp q90" (math.Min 1440 $asset.Width)) -}}
+    {{- $useOrig := le $origSize (len $small.Content) -}}
+    {{- if $link }}<a href="{{ $asset.RelPermalink }}">{{ end -}}
+    {{- if $useOrig }}
+    <img src="{{ $asset.RelPermalink }}"
+         width="{{ $asset.Width }}" height="{{ $asset.Height }}"
+         alt="{{ .Get "alt" }}" loading="{{ $loading }}" decoding="async">
+    {{- else }}
+    {{- $largeImg := cond (lt (len $large.Content) $origSize) $large $asset -}}
+    <img src="{{ $small.RelPermalink }}"
+         srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $largeImg.RelPermalink }} {{ $largeImg.Width }}w"
+         sizes="(max-width: 800px) 90vw, 720px"
+         width="{{ $small.Width }}" height="{{ $small.Height }}"
+         alt="{{ .Get "alt" }}" loading="{{ $loading }}" decoding="async">
+    {{- end }}
+    {{- if $link }}</a>{{ end -}}
+  {{- else -}}
+    {{- if $link }}<a href="{{ $link }}">{{ end -}}
+    <img src="{{ $src }}"
+         {{- with .Get "width" }} width="{{ . }}"{{ end }}
+         {{- with .Get "height" }} height="{{ . }}"{{ end }}
+         alt="{{ .Get "alt" }}" loading="{{ $loading }}" decoding="async">
+    {{- if $link }}</a>{{ end -}}
+  {{- end -}}
+  {{- with .Get "caption" }}
+  <figcaption><p>{{ . | markdownify }}</p></figcaption>
+  {{- end }}
+</figure>

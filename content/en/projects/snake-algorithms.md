@@ -3,6 +3,7 @@ title: "Snake Algorithms"
 description: "Snake in C11 and SDL3 with an automated player that simulates eating the apple and checks for a route back to its tail."
 blurb: "Play Snake or watch the algorithm check for an escape route before it eats each apple. **Built in C with SDL3.**"
 date: 2026-01-20
+image: "projects/snake.webp"
 ---
 
 I wrote Snake in C11 so I could play it myself or watch an algorithm decide when to go after the apple.

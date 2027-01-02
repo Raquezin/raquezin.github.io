@@ -4,6 +4,7 @@ description: "How I built PalistApp to turn scattered Spanish canoeing results i
 weight: 1
 blurb: "Paddlers can compare race results across seasons in Spain. The site handled **over 100,000 requests in its first four days**."
 date: 2025-04-10
+image: "projects/palistapp.webp"
 ---
 
 I wanted to know how my race times had changed over several seasons. As a competitive kayaker in Spain, that meant finding each regatta’s results, opening a PDF and searching for my name. I built PalistApp so paddlers and coaches could look up a whole racing history in one place.

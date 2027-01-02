@@ -3,6 +3,7 @@ title: "FactNews (HackEurope 2026)"
 description: "FactNews compares reporting across 20+ news outlets and shows the passages behind shared and disputed claims."
 blurb: "Compares coverage from **20+ news outlets** to show where sources agree and which claims they dispute."
 date: 2026-02-22
+image: "projects/factnews.webp"
 tags: ["vibecode"]
 ---
 
@@ -10,7 +11,7 @@ FactNews compares coverage from more than 20 news outlets and shows which claims
 
 ---
 
-**Links:** [Devpost](https://devpost.com/software/consensus-tdv0el) · [GitHub](https://github.com/Raquezin/HackEurope26)
+**Links:** [Devpost](https://devpost.com/software/consensus-tdv0el) · [GitHub](https://github.com/Raquezin/HackEurope26) · [LinkedIn](https://www.linkedin.com/posts/fgiraldezc_30-hours-3-cities-1000-builders-just-activity-7434889558040866816-X5C5)
 
 ## Where do the accounts diverge?
 

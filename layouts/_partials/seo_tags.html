@@ -1,7 +1,24 @@
 {{- $description := or .Description .Summary | plainify | htmlUnescape | strings.TrimSpace -}}
 {{- $title := cond .IsHome site.Copyright (or .Title site.Title) | plainify -}}
-{{- $images := partial "_funcs/get-page-images" . -}}
 {{- $ISO8601 := "2006-01-02T15:04:05-07:00" -}}
+
+{{- $ogImage := "" -}}
+{{- $ogWidth := 0 -}}
+{{- $ogHeight := 0 -}}
+{{- with .Params.image -}}
+  {{- with resources.Get . -}}
+    {{- $card := .Fill "1200x630 webp q85 Center" -}}
+    {{- $ogImage = $card.Permalink -}}
+    {{- $ogWidth = $card.Width -}}
+    {{- $ogHeight = $card.Height -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $ogImage -}}
+  {{- $images := partial "_funcs/get-page-images" . -}}
+  {{- with index $images 0 -}}
+    {{- $ogImage = .Permalink -}}
+  {{- end -}}
+{{- end -}}
 
 {{- with $description }}<meta name="description" content="{{ . }}">{{ end }}
 
@@ -11,32 +28,39 @@
 <meta property="og:title" content="{{ $title }}">{{ end }}
 {{- with $description }}
 <meta property="og:description" content="{{ $description }}">{{ end }}
-{{- with or .Params.locale site.Language.Locale }}
+{{- with or .Params.locale site.Language.Params.og_locale site.Language.Locale }}
 <meta property="og:locale" content="{{ replace . `-` `_` }}">{{ end }}
+{{- range .Translations }}
+{{- with or .Params.locale .Site.Language.Params.og_locale .Site.Language.Locale }}
+<meta property="og:locale:alternate" content="{{ replace . `-` `_` }}">{{ end }}
+{{- end }}
 {{- if .IsPage }}
 <meta property="og:type" content="article">
 {{- with .Section }}
 <meta property="article:section" content="{{ . }}">{{ end }}
-{{- with .PublishDate }}
-<meta property="article:published_time" content="{{ .Format $ISO8601 }}">{{ end }}
-{{- with .Lastmod }}
-<meta property="article:modified_time" content="{{ .Format $ISO8601 }}">{{ end }}
+{{- if not .PublishDate.IsZero }}
+<meta property="article:published_time" content="{{ .PublishDate.Format $ISO8601 }}">{{ end }}
+{{- if not .Lastmod.IsZero }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format $ISO8601 }}">{{ end }}
 {{- else }}
 <meta property="og:type" content="website">{{ end }}
-{{- range $images | first 6 }}
-<meta property="og:image" content="{{ .Permalink }}">{{ end }}
-
-{{- with index $images 0 }}
+{{- with $ogImage }}
+<meta property="og:image" content="{{ . }}">
+{{- if and $ogWidth $ogHeight }}
+<meta property="og:image:width" content="{{ $ogWidth }}">
+<meta property="og:image:height" content="{{ $ogHeight }}">
+{{- end }}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{{ .Permalink }}">
+<meta name="twitter:image" content="{{ . }}">
 {{- else }}
-<meta name="twitter:card" content="summary">{{ end }}
+<meta name="twitter:card" content="summary">
+{{- end }}
 {{- with $title }}
 <meta name="twitter:title" content="{{ $title }}">{{ end }}
 {{- with $description }}
 <meta name="twitter:description" content="{{ $description }}">{{ end }}
 
-{{ template "_internal/schema.html" . }}
+{{ partial "json_ld.html" (dict "page" . "title" $title "description" $description "imageURL" $ogImage) }}
 
 {{- if .IsTranslated }}
 {{- range .AllTranslations }}
