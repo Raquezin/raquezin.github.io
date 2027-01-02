@@ -26,11 +26,11 @@ jobs:
           extended: true
       - uses: actions/cache@v5
         with:
-          path: /tmp/hugo_cache
-          key: hugo-cache-${{ runner.os }}-${{ hashFiles('assets/**', 'layouts/_shortcodes/screenshot.html') }}
+          path: resources/_gen
+          key: hugo-resources-${{ runner.os }}-${{ hashFiles('assets/**', 'layouts/_shortcodes/screenshot.html') }}
           restore-keys: |
-            hugo-cache-${{ runner.os }}-
+            hugo-resources-${{ runner.os }}-
       - name: Build production site
-        run: hugo --minify --gc --panicOnWarning --cacheDir /tmp/hugo_cache
+        run: hugo --minify --gc --panicOnWarning
       - name: Check links, anchors and images
         run: python3 scripts/check_site.py
