@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
@@ -24,7 +24,13 @@ jobs:
         with:
           hugo-version: latest
           extended: true
+      - uses: actions/cache@v5
+        with:
+          path: /tmp/hugo_cache
+          key: hugo-cache-${{ runner.os }}-${{ hashFiles('assets/**', 'layouts/_shortcodes/screenshot.html') }}
+          restore-keys: |
+            hugo-cache-${{ runner.os }}-
       - name: Build production site
-        run: hugo --minify --panicOnWarning
+        run: hugo --minify --gc --panicOnWarning --cacheDir /tmp/hugo_cache
       - name: Check links, anchors and images
         run: python3 scripts/check_site.py
