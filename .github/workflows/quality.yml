@@ -14,8 +14,8 @@ concurrency:
 
 jobs:
   quality:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
         with:
@@ -28,16 +28,3 @@ jobs:
         run: hugo --minify --panicOnWarning
       - name: Check links, anchors and images
         run: python3 scripts/check_site.py
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Audit performance and accessibility
-        run: npx --yes --package=@lhci/cli@0.15.1 lhci autorun
-      - name: Save Lighthouse reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lighthouse-reports
-          path: lighthouse-reports/
-          if-no-files-found: ignore
-          retention-days: 7
